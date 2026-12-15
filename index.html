@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>炽轮</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101820'/%3E%3Cpath fill='%23ff5a30' d='M5 20h22l-3-7H8z'/%3E%3Ccircle cx='11' cy='21' r='2.2' fill='%23e8eef8'/%3E%3Ccircle cx='21' cy='21' r='2.2' fill='%23e8eef8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="portrait-hint"><b>横屏更好玩</b></div>
+
+  <section id="title" class="panel">
+    <header class="brand">
+      <h1>炽轮</h1>
+      <p>漂移积氮气，出弯再喷出去</p>
+    </header>
+    <div id="track-list" class="tracks"></div>
+    <div class="color-row">
+      <span>车色</span>
+      <div id="colors" class="colors"></div>
+    </div>
+    <button id="start" class="go" type="button">开始比赛</button>
+    <p class="help">手机用屏幕按键，默认自动加速。电脑：方向键或 A D 转向，Shift 或空格漂移，Ctrl 或 N 氮气，S 或下键刹车，Esc 暂停。</p>
+    <div class="toggles">
+      <button id="mute" type="button">声音开</button>
+      <button id="tilt" type="button">重力感应关</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="place">
+        <strong id="rank">第 3 名</strong>
+        <span id="lap">圈 1 / 3</span>
+      </div>
+      <div class="times">
+        <strong id="time">0:00.00</strong>
+        <span id="best">最佳 --:--.--</span>
+      </div>
+      <canvas id="map" width="112" height="112"></canvas>
+    </div>
+    <div class="hud-actions">
+      <button id="mute-btn" type="button">声开</button>
+      <button id="pause-btn" type="button">暂停</button>
+    </div>
+    <div id="countdown"></div>
+    <div id="callout"></div>
+    <p id="hint" class="hidden"></p>
+    <div class="hud-speed">
+      <strong id="speed">0</strong><span>km/h</span>
+      <div id="nitro" class="meter" aria-label="氮气">
+        <i><b></b></i><i><b></b></i><i><b></b></i>
+      </div>
+    </div>
+    <div class="touch">
+      <div class="cluster">
+        <button type="button" data-btn="brake" class="small">刹车</button>
+        <button type="button" data-btn="left" aria-label="左转">左</button>
+        <button type="button" data-btn="right" aria-label="右转">右</button>
+      </div>
+      <div class="cluster">
+        <button type="button" data-btn="drift" class="big">漂移</button>
+        <button type="button" data-btn="nitro" class="big">氮气</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="pause" class="panel overlay hidden">
+    <h2>暂停</h2>
+    <button id="resume" class="go" type="button">继续</button>
+    <button id="restart" type="button">重新开始</button>
+    <button id="pause-menu" type="button">返回标题</button>
+  </section>
+
+  <section id="finish" class="panel overlay hidden">
+    <h2 id="finish-place">第 1 名</h2>
+    <p id="finish-time"></p>
+    <p id="finish-lap"></p>
+    <ol id="finish-list"></ol>
+    <div class="finish-actions">
+      <button id="again" class="go" type="button">再来一局</button>
+      <button id="back" type="button">返回标题</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
